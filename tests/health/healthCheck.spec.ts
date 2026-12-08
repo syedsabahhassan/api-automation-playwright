@@ -7,7 +7,7 @@ import { test, expect } from '@playwright/test';
 test.describe('GET /health — Service Availability', () => {
   test('@smoke API should respond with 200 within 2 seconds', async ({ request }) => {
     const start = Date.now();
-    const response = await request.get(`${process.env.BASE_URL}/health`);
+    const response = await request.get('/health');
     const duration = Date.now() - start;
 
     expect(response.status()).toBe(200);
@@ -15,7 +15,7 @@ test.describe('GET /health — Service Availability', () => {
   });
 
   test('@smoke health response should include status and version fields', async ({ request }) => {
-    const response = await request.get(`${process.env.BASE_URL}/health`);
+    const response = await request.get('/health');
     const body = await response.json();
 
     expect(body.status).toBe('UP');
@@ -25,7 +25,7 @@ test.describe('GET /health — Service Availability', () => {
   test('@smoke readiness probe should confirm all downstream dependencies are UP', async ({
     request,
   }) => {
-    const response = await request.get(`${process.env.BASE_URL}/health/ready`);
+    const response = await request.get('/health/ready');
     const body = await response.json();
 
     expect(response.status()).toBe(200);

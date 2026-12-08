@@ -65,15 +65,13 @@ api-automation-playwright/
 npm ci
 npx playwright install --with-deps chromium
 
-# Copy and configure environment
-cp .env.local.example .env.local
-
-# Terminal 1 — start mock server
-npm run mock
-
-# Terminal 2 — run tests
+# Run the suite. Playwright starts the bundled mock server automatically
+# (or reuses one already running on BASE_URL).
 npm test
 ```
+
+`BASE_URL`, `CLIENT_ID` and `CLIENT_SECRET` default to the mock server's values. To target another
+environment, `cp .env.local.example .env.local` and edit it, or export the variables in your shell.
 
 Run specific subsets:
 ```bash

@@ -37,7 +37,9 @@ export class AuthApiClient extends BaseApiClient {
     const { response, body } = await this.post<TokenResponse>(this.tokenUrl, payload);
 
     if (response.status() !== 200) {
-      throw new Error(`Token request failed with status ${response.status()}`);
+      throw new Error(
+        `Token request to ${this.tokenUrl} failed with status ${response.status()}: ${JSON.stringify(body)}`,
+      );
     }
 
     this.cachedToken = body.accessToken;

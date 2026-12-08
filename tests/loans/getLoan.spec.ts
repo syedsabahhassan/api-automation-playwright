@@ -51,7 +51,7 @@ test.describe('GET /v1/loans — Retrieve & List Applications', () => {
 
   test('@regression should return 401 when no auth token is provided', async ({ request }) => {
     const response = await request.get(
-      `${process.env.BASE_URL}/v1/loans/${createdApplicationId}`,
+      `/v1/loans/${createdApplicationId}`,
       { headers: { 'Content-Type': 'application/json' } },
     );
     expect(response.status()).toBe(401);

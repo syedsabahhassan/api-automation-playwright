@@ -35,8 +35,9 @@ export const buildHomeLoanRequest = (
   termMonths: 360,
   repaymentFrequency: 'MONTHLY',
   purpose: 'Purchase of primary residence',
-  applicant: DEFAULT_APPLICANT,
   ...overrides,
+  // Fresh copy per call: negative tests mutate the payload, which must not leak into other tests.
+  applicant: { ...(overrides.applicant ?? DEFAULT_APPLICANT) },
 });
 
 export const buildPersonalLoanRequest = (
@@ -47,8 +48,9 @@ export const buildPersonalLoanRequest = (
   termMonths: 36,
   repaymentFrequency: 'FORTNIGHTLY',
   purpose: 'Debt consolidation',
-  applicant: DEFAULT_APPLICANT,
   ...overrides,
+  // Fresh copy per call: negative tests mutate the payload, which must not leak into other tests.
+  applicant: { ...(overrides.applicant ?? DEFAULT_APPLICANT) },
 });
 
 export const BOUNDARY_AMOUNTS = {
