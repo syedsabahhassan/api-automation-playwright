@@ -63,7 +63,6 @@ api-automation-playwright/
 ```bash
 # Install dependencies
 npm ci
-npx playwright install --with-deps chromium
 
 # Run the suite. Playwright starts the bundled mock server automatically
 # (or reuses one already running on BASE_URL).
