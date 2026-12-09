@@ -119,14 +119,6 @@ Each test job starts the mock server, waits for `/health` to respond, runs tests
 | `LOG_LEVEL` | Winston log level | `info` |
 
 ---
-## Demo Setup 
-
-|1.  Open playwright.config.ts. Show baseURL, the shared headers, the webServer block that boots the mock, and the three tag-based projects.|
-|2.  Open src/fixtures/apiFixtures.ts. Explain that tests ask for loanApi and get a client that is already authenticated.|
-|3.  Open src/api/clients/. Walk BaseApiClient → AuthApiClient → LoanApiClient in 30 seconds.|
-|4.  Open tests/loans/createLoan.spec.ts. Point at happy path, schema contract, boundary values (999 / 1,000 / 50,001), missing fields, and the affordability rule.|
-|5.  Run npx playwright test --project=smoke, then open the HTML report.|
-|6.  Finish on .github/workflows/ci.yml: lint and typecheck, then smoke, then regression and contract in parallel, then the report.|
 ## Author
 **Syed Sabah Hassan** — Senior Quality Engineering Consultant
 19+ years in test automation, API testing, and QE leadership across banking and government sectors.
